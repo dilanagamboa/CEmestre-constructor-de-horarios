@@ -1,0 +1,3 @@
+{"id":21,"cursos":[{"carrera":"computadores","codigo":"MA2104","grupo":1},{"carrera":"fisica","codigo":"FI2103","grupo":1}],"cumple":true,"razon":"ninguna","razon_descripcion":"","creditos_totales":7,"detalle":{},"cursos_areas":[]}
+
+{"id":215,"cursos":[{"carrera":"computadores","codigo":"FI1102","grupo":1},{"carrera":"fisica","codigo":"FI1102","grupo":4}],"cumple":false,"razon":"incompatibilidad","razon_descripcion":"Cursos incompatibles","creditos_totales":6,"detalle":{"par":["computadores-FI1102","fisica-FI1102"]},"cursos_areas":[]}
