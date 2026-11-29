@@ -1,5 +1,8 @@
 package cemestre.app;
 
+import cemestre.vista.VentanaPrincipal;
+import javax.swing.SwingUtilities;
+
 /** punto de entrada de la etapa 4, se ejecuta con java -jar target/cemestre.jar */
 public final class Main {
 
@@ -8,6 +11,7 @@ public final class Main {
     }
 
     public static void main(String[] args) {
-        System.out.println("CEmestre - Etapa 4 (Java): proyecto listo.");
+        // swing se construye en el hilo de eventos
+        SwingUtilities.invokeLater(() -> new VentanaPrincipal().setVisible(true));
     }
 }
