@@ -1,0 +1,13 @@
+{
+  "format_version": 2,
+  "course_count": 1,
+  "courses": [
+    {
+      "code": "FI1102",
+      "name": "Fisica general II",
+      "career": "fisica",
+      "credits": 3,
+      "groups": [{"number": 4, "blocks": [{"day": "TUE", "end": "11:20"}]}]
+    }
+  ]
+}
