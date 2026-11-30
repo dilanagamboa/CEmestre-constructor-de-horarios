@@ -430,8 +430,8 @@ public final class VentanaPrincipal extends JFrame {
             fila.setIcon(new IconoEstado(valida ? Tema.VERDE : Tema.ROJO_TEC));
             if (!seleccionada) {
                 fila.setBackground(valida ? Tema.FONDO_VALIDA : Tema.FONDO_RECHAZADA);
+                fila.setForeground(Tema.TEXTO);
             }
-            fila.setForeground(Tema.TEXTO);
             return fila;
         }
     }
