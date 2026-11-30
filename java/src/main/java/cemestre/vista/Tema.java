@@ -13,6 +13,9 @@ final class Tema {
     static final Color LINEA_HORA = new Color(0xA0, 0xA0, 0xA0);
     static final Color LINEA_MEDIA_HORA = new Color(0xC8, 0xC8, 0xC8);
     static final Color TEXTO = new Color(0x33, 0x33, 0x33);
+    static final Color VERDE = new Color(0x2E, 0x7D, 0x32);
+    static final Color FONDO_VALIDA = new Color(0xEC, 0xF7, 0xEC);
+    static final Color FONDO_RECHAZADA = new Color(0xFD, 0xEC, 0xEA);
 
     static final Font TITULO = new Font(Font.SANS_SERIF, Font.BOLD, 18);
     static final Font ENCABEZADO = new Font(Font.SANS_SERIF, Font.BOLD, 14);
