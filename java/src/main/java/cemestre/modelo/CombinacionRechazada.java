@@ -3,7 +3,6 @@ package cemestre.modelo;
 import java.util.List;
 
 /** combinación que viola una regla: guarda el código y el texto que dio prolog */
-
 public final class CombinacionRechazada extends Combinacion {
 
     private final String codigoRegla;

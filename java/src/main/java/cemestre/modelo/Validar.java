@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Objects;
 
 /** validaciones comunes de los constructores del modelo */
-
 final class Validar {
 
     private Validar() {

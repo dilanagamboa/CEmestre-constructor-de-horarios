@@ -32,12 +32,14 @@ public final class Metricas {
         this.creditosPorCarrera = Collections.unmodifiableMap(new TreeMap<>(creditosPorCarrera));
     }
 
+    /** agrupa los bloques por día y resume días, huecos y horas promedio */
     public static Metricas calcular(List<ParCursoGrupo> pares) {
         Objects.requireNonNull(pares, "pares");
 
         Map<Dia, List<BloqueHorario>> bloquesPorDia = new EnumMap<>(Dia.class);
         Map<String, Integer> creditosPorCarrera = new TreeMap<>();
 
+        // créditos por carrera y bloques de todos los cursos separados por día
         for (ParCursoGrupo par : pares) {
             creditosPorCarrera.merge(par.curso().carrera(), par.curso().creditos(), Integer::sum);
             for (BloqueHorario bloque : par.grupo().bloques()) {
@@ -50,6 +52,8 @@ public final class Metricas {
         double sumaSalida = 0;
         int dias = bloquesPorDia.size();
 
+        // en cada día: el primer bloque da el inicio, el fin más tardío da la salida
+        // y el espacio entre un bloque y el siguiente suma minutos de hueco
         for (List<BloqueHorario> bloques : bloquesPorDia.values()) {
             bloques.sort((a, b) -> Integer.compare(a.inicio(), b.inicio()));
             sumaInicio += bloques.get(0).inicio();
@@ -63,6 +67,7 @@ public final class Metricas {
             sumaSalida += finAnterior;
         }
 
+        // promedio entre los días con clases, no entre los seis de la semana
         double inicioPromedio = dias == 0 ? 0 : sumaInicio / dias;
         double salidaPromedio = dias == 0 ? 0 : sumaSalida / dias;
         return new Metricas(dias, minutosHueco, inicioPromedio, salidaPromedio, creditosPorCarrera);

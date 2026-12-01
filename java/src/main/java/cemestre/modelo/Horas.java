@@ -5,7 +5,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** conversión entre texto "HH:MM" y minutos desde las 00:00 */
-
 public final class Horas {
 
     public static final int MINUTOS_DIA = 24 * 60;

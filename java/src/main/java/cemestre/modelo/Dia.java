@@ -1,7 +1,6 @@
 package cemestre.modelo;
 
 /** días lectivos, con el código que usa el catálogo de c */
-
 public enum Dia {
     LUNES("MON", "Lunes"),
     MARTES("TUE", "Martes"),
@@ -18,6 +17,7 @@ public enum Dia {
         this.etiqueta = etiqueta;
     }
 
+    // convierte el código del catálogo de c (MON, TUE...) en el día
     public static Dia desdeCodigo(String codigo) {
         for (Dia dia : values()) {
             if (dia.codigo.equals(codigo)) {

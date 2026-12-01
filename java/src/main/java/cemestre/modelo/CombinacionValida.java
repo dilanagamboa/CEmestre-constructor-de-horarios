@@ -3,7 +3,6 @@ package cemestre.modelo;
 import java.util.List;
 
 /** combinación que cumple todas las reglas de la política */
-
 public final class CombinacionValida extends Combinacion {
 
     public CombinacionValida(int id, List<ParCursoGrupo> pares, int creditosTotales) {

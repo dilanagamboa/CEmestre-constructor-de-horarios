@@ -2,7 +2,7 @@ package cemestre.modelo;
 
 import java.util.List;
 
-/** fábrica que elige la subclase correcta según el veredicto de prolog */
+/** patrón factory: elige la subclase de combinación según el veredicto de prolog */
 public final class FabricaCombinaciones {
 
     public Combinacion crear(int id, List<ParCursoGrupo> pares, boolean cumple,

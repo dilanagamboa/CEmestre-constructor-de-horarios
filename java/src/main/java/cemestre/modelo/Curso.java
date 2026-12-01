@@ -1,7 +1,6 @@
 package cemestre.modelo;
 
-/** curso del plan de una carrera; la llave es carrera + código */
-
+/** curso del plan de una carrera, identificado por carrera y código */
 public final class Curso {
 
     private final String carrera;
