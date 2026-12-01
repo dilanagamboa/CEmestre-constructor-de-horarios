@@ -47,8 +47,9 @@ public final class VentanaPrincipal extends JFrame {
 
     private static final long serialVersionUID = 1L;
 
-    // filtro y criterio elegidos, y los componentes de la ventana
-    private final ModeloVista modelo = new ModeloVista();
+    // filtro y criterio elegidos, y los componentes de la ventana. los campos
+    // transient no forman parte de la serialización de swing
+    private final transient ModeloVista modelo = new ModeloVista();
     private final DefaultListModel<Combinacion> combinaciones = new DefaultListModel<>();
     private final JList<Combinacion> lista = new JList<>(combinaciones);
     private final PanelHorarioSemanal horario = new PanelHorarioSemanal();
@@ -58,11 +59,11 @@ public final class VentanaPrincipal extends JFrame {
     private final JComboBox<FiltroCombinaciones> selectorFiltro =
             new JComboBox<>(FiltroCombinaciones.values());
     private final JLabel estadoCarga = new JLabel("Sin datos cargados");
-    private final CargadorCombinaciones cargador = new CargadorCombinaciones();
-    private final List<Path> catalogoPaths = new ArrayList<>();
+    private final transient CargadorCombinaciones cargador = new CargadorCombinaciones();
+    private final transient List<Path> catalogoPaths = new ArrayList<>();
 
     // archivos de la última carga, se reutilizan al recargar
-    private Path resultadosPath;
+    private transient Path resultadosPath;
     private JMenuItem abrirResultadosItem;
     private JMenuItem abrirCatalogoItem;
     private JMenuItem recargarItem;
