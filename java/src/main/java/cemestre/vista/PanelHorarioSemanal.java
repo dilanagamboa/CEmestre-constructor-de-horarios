@@ -20,11 +20,11 @@ import java.util.Objects;
 import javax.swing.JPanel;
 
 /** horario semanal estilo tec-digital: días en columnas y franjas de media hora en filas */
-
 public final class PanelHorarioSemanal extends JPanel {
 
     private static final long serialVersionUID = 1L;
 
+    // la grilla va de lunes a sábado y de 7:00 a 21:00 en franjas de 30 minutos
     private static final Dia[] DIAS = Dia.values();
     private static final int HORA_INICIO = 7 * 60;
     private static final int HORA_FIN = 21 * 60;
@@ -55,7 +55,7 @@ public final class PanelHorarioSemanal extends JPanel {
         repaint();
     }
 
-    // área de un bloque con el tamaño actual del panel; la usan el dibujo y las pruebas
+    // área de un bloque con el tamaño actual del panel, la usan el dibujo y las pruebas
     Rectangle rectanguloDe(BloqueHorario bloque) {
         int columna = bloque.dia().ordinal();
         int x = xDe(columna) + MARGEN_BLOQUE;
@@ -63,6 +63,7 @@ public final class PanelHorarioSemanal extends JPanel {
         return new Rectangle(x, y, xDe(columna + 1) - MARGEN_BLOQUE - x, yDe(bloque.fin()) - y);
     }
 
+    // se dibuja la grilla y, si hay una combinación elegida, sus bloques encima
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -99,6 +100,7 @@ public final class PanelHorarioSemanal extends JPanel {
         g2.setStroke(continua);
     }
 
+    // nombre de cada día centrado en su columna y líneas verticales entre días
     private void dibujarDias(Graphics2D g2) {
         g2.setFont(Tema.ENCABEZADO);
         FontMetrics metricas = g2.getFontMetrics();
@@ -114,6 +116,7 @@ public final class PanelHorarioSemanal extends JPanel {
         g2.drawLine(xDe(DIAS.length) - 1, ALTO_ENCABEZADO, xDe(DIAS.length) - 1, yDe(HORA_FIN));
     }
 
+    // el color de cada curso es el mismo que usa la leyenda
     private void dibujarBloques(Graphics2D g2) {
         List<ParCursoGrupo> pares = combinacion.pares();
         for (int i = 0; i < pares.size(); i++) {
@@ -124,7 +127,7 @@ public final class PanelHorarioSemanal extends JPanel {
         }
     }
 
-    // código, nombre y grupo dentro del bloque; lo que no cabe se recorta
+    // código, nombre y grupo dentro del bloque, lo que no cabe se recorta
     private static void dibujarBloque(Graphics2D g2, Rectangle area, Color color, ParCursoGrupo par) {
         g2.setColor(color);
         g2.fillRect(area.x, area.y, area.width, area.height);
@@ -152,6 +155,7 @@ public final class PanelHorarioSemanal extends JPanel {
         return y + metricas.getHeight();
     }
 
+    // convierten columna y minutos a pixeles según el tamaño actual del panel
     private int xDe(int columna) {
         return ANCHO_HORAS + (getWidth() - ANCHO_HORAS) * columna / DIAS.length;
     }
