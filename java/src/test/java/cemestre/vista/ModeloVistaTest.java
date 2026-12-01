@@ -12,6 +12,7 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+/** pruebas del filtro y del orden de la lista sin modificar las combinaciones */
 class ModeloVistaTest {
 
     private final ModeloVista modelo = new ModeloVista();

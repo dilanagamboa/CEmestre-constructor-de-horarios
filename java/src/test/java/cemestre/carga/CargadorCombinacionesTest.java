@@ -16,6 +16,7 @@ import java.nio.file.Path;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
+/** pruebas de la carga completa: lectura, cruce con el catálogo y errores */
 class CargadorCombinacionesTest {
 
     private static final List<Path> CATALOGOS = List.of(

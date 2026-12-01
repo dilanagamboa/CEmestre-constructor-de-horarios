@@ -5,6 +5,7 @@ import java.nio.file.Path;
 
 // rutas de los archivos de prueba en src/test/resources/carga 
 
+/** acceso a los archivos de prueba de src/test/resources */
 final class Recursos {
 
     private Recursos() {

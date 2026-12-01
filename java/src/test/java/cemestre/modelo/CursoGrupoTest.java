@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
+/** pruebas de validación de cursos, grupos y pares curso-grupo */
 class CursoGrupoTest {
 
     private static final BloqueHorario BLOQUE = new BloqueHorario(Dia.LUNES, 450, 560);

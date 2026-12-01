@@ -12,6 +12,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+/** pruebas del lector de prolog con archivos válidos, vacíos y corruptos */
 class LectorResultadosPrologTest {
 
     private final LectorResultadosProlog lector = new LectorResultadosProlog();

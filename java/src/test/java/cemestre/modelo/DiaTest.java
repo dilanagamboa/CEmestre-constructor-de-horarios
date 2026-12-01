@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
+/** pruebas de la conversión entre códigos del catálogo y días */
 class DiaTest {
 
     @Test

@@ -11,6 +11,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+/** pruebas del lector del catálogo de c con archivos válidos e inválidos */
 class LectorCatalogoCTest {
 
     private final LectorCatalogoC lector = new LectorCatalogoC();

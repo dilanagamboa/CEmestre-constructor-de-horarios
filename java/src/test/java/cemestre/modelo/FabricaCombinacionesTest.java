@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
+/** pruebas de la fábrica: cada veredicto produce la subclase correcta */
 class FabricaCombinacionesTest {
 
     private static final List<ParCursoGrupo> PARES =

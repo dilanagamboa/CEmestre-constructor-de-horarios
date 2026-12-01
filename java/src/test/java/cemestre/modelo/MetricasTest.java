@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
+/** pruebas de días, huecos y horas promedio en casos límite */
 class MetricasTest {
 
     @Test

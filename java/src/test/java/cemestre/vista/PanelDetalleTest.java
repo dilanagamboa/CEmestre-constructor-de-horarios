@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
+/** pruebas del texto del panel de detalle para combinaciones válidas y rechazadas */
 class PanelDetalleTest {
 
     private final PanelDetalle panel = new PanelDetalle();

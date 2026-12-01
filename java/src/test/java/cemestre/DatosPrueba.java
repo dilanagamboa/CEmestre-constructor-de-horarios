@@ -10,7 +10,7 @@ import cemestre.modelo.Horas;
 import cemestre.modelo.ParCursoGrupo;
 import java.util.List;
 
-/** combinaciones reales 272 y 215 de la auditoría de la fase 0, para las pruebas */
+/** combinaciones reales 272 y 215 de los resultados de prolog, usadas en varias pruebas */
 public final class DatosPrueba {
 
     private DatosPrueba() {

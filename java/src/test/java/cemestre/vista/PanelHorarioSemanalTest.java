@@ -19,6 +19,7 @@ import javax.imageio.ImageIO;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+/** pruebas de la ubicación de cada bloque en la grilla del horario semanal */
 class PanelHorarioSemanalTest {
 
     private final PanelHorarioSemanal panel = new PanelHorarioSemanal();

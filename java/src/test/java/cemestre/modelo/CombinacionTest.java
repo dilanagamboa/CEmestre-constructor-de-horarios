@@ -10,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
+/** pruebas de la jerarquía de combinaciones y de su encapsulamiento */
 class CombinacionTest {
 
     private static final List<ParCursoGrupo> PARES =

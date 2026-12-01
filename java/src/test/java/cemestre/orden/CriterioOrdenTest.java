@@ -11,6 +11,7 @@ import cemestre.modelo.CombinacionValida;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
+/** pruebas de los cuatro criterios de orden y del desempate por id */
 class CriterioOrdenTest {
 
     private final FabricaCriterios fabrica = new FabricaCriterios();
