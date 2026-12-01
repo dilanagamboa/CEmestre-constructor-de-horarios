@@ -18,6 +18,10 @@ final class Argumentos {
         this.catalogos = List.copyOf(catalogos);
     }
 
+    /**
+     * interpreta las opciones. una ruta sin opción se toma como resultados de
+     * prolog y las siguientes como catálogos de c
+     */
     static Argumentos leer(String[] args) {
         boolean consola = false;
         Path resultados = null;
@@ -48,12 +52,14 @@ final class Argumentos {
             }
         }
 
+        // sin catálogos explícitos se buscan los de c en la carpeta data
         if (resultados != null && catalogos.isEmpty()) {
             catalogos.addAll(CatalogosPredeterminados.buscar());
         }
         return new Argumentos(consola, resultados, catalogos);
     }
 
+    // avanza al valor de una opción y falla si la opción quedó al final
     private static int siguiente(String[] args, int actual, String opcion) {
         int siguiente = actual + 1;
         if (siguiente >= args.length) {

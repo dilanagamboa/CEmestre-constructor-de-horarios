@@ -7,7 +7,7 @@ import cemestre.vista.VentanaPrincipal;
 import java.util.List;
 import javax.swing.SwingUtilities;
 
-/** punto de entrada de la etapa 4, se ejecuta con java -jar target/cemestre.jar */
+/** punto de entrada de la etapa 4: abre la interfaz o imprime en consola según los argumentos */
 public final class Main {
 
     private Main() {
@@ -15,6 +15,7 @@ public final class Main {
     }
 
     public static void main(String[] args) {
+        // un argumento inválido muestra el uso y termina con código 2
         Argumentos argumentos;
         try {
             argumentos = Argumentos.leer(args);
@@ -30,7 +31,7 @@ public final class Main {
             return;
         }
 
-        // swing se construye en el hilo de eventos
+        // swing se construye en el hilo de eventos y la carga empieza si vienen rutas
         SwingUtilities.invokeLater(() -> {
             VentanaPrincipal ventana = new VentanaPrincipal();
             ventana.setVisible(true);
@@ -40,6 +41,7 @@ public final class Main {
         });
     }
 
+    /** carga los archivos e imprime las listas ordenadas sin abrir la ventana */
     private static void ejecutarConsola(Argumentos argumentos) {
         if (argumentos.resultados() == null) {
             System.err.println("error: --consola necesita los resultados de Prolog");
