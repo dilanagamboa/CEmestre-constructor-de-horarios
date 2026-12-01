@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "course_count": 2,
+  "courses": [
+    {
+      "code": "FI1102",
+      "name": "Fisica general II",
+      "career": "fisica",
+      "area": "fisica",
+      "credits": 3,
+      "prerequisites": [],
+      "corequisites": [],
+      "groups": [
+        {
+          "number": 4,
+          "professor": "PROFESOR DE PRUEBA",
+          "blocks": [{"day": "TUE", "start": "09:30", "end": "11:20"}, {"day": "THU", "start": "09:30", "end": "11:20"}],
+          "has_conflict": true
+        }
+      ],
+      "has_conflict": true,
+      "approved": false,
+      "can_enroll": true
+    },
+    {
+      "code": "FI2104",
+      "name": "Curso sin grupos",
+      "career": "fisica",
+      "area": "fisica",
+      "credits": 3,
+      "prerequisites": [],
+      "corequisites": [],
+      "groups": [],
+      "has_conflict": false,
+      "approved": false,
+      "can_enroll": false
+    }
+  ]
+}

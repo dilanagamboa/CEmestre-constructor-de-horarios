@@ -1,7 +1,7 @@
 # ejecutables y objetos compilados
 *.o
 *.out
-cemestre
+/cemestre
 tests/run_tests
 tests/run_phase4
 tests/run_export
@@ -37,5 +37,8 @@ compiled/
 # backups
 *~
 *.bak
-# salida generada por la Etapa 3
+# salida generada por la etapa 3
 data/resultados.jsonl
+
+# compilación de maven de la etapa 4 (el jar se genera, no se sube)
+java/target/
