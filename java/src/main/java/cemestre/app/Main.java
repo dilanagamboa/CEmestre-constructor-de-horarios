@@ -58,7 +58,7 @@ public final class Main {
     }
 
     private static void uso() {
-        System.err.println("uso: java -jar cemiester.jar [--consola] "
+        System.err.println("uso: java -jar cemestre.jar [--consola] "
                 + "[--resultados resultados.jsonl] [--catalogo catalogo.json]...");
     }
 }
