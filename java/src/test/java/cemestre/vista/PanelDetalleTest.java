@@ -21,8 +21,8 @@ class PanelDetalleTest {
         assertTrue(resumen.contains("fisica 7"));
         assertTrue(resumen.contains("Días: 2"));
         assertTrue(resumen.contains("Huecos: 360 min"));
-        assertTrue(resumen.contains("Inicio: 09:30"));
-        assertTrue(resumen.contains("Salida: 19:50"));
+        assertTrue(resumen.contains("Inicio promedio: 09:30"));
+        assertTrue(resumen.contains("Salida promedio: 19:50"));
         assertEquals(" ", panel.textoRazon());
     }
 

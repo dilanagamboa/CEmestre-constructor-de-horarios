@@ -43,7 +43,7 @@ public final class PanelDetalle extends JPanel {
         Metricas metricas = combinacion.metricas();
         titulo.setText("Combinación " + combinacion.id() + " · " + combinacion.estado());
         resumen.setText(String.format(
-                "Créditos: %d (%s) · Días: %d · Huecos: %d min · Inicio: %s · Salida: %s",
+                "Créditos: %d (%s) · Días: %d · Huecos: %d min · Inicio promedio: %s · Salida promedio: %s",
                 combinacion.creditosTotales(), creditosPorCarrera(metricas), metricas.dias(),
                 metricas.minutosHueco(), metricas.horaInicioTexto(), metricas.horaSalidaTexto()));
         if (combinacion.esValida()) {
