@@ -17,6 +17,7 @@ public final class CargadorCombinaciones {
             throw new ErrorCarga(resultados, 0, "no se indicó ningún catálogo de c para cruzar los cursos");
         }
 
+        // primero se leen los dos tipos de archivo y luego el adaptador los cruza
         List<RegistroProlog> registros = new LectorResultadosProlog().leer(resultados);
         List<CursoLeido> cursos = new ArrayList<>();
         for (Path catalogo : catalogos) {

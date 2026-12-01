@@ -24,6 +24,7 @@ final class CatalogoCursos {
         this.cursos = cursos;
     }
 
+    // índice carrera -> código -> curso para buscar cada par en tiempo constante
     static CatalogoCursos de(List<CursoLeido> cursos) {
         Map<String, Map<String, CursoLeido>> indice = new HashMap<>();
         for (CursoLeido curso : cursos) {
@@ -32,6 +33,7 @@ final class CatalogoCursos {
         return new CatalogoCursos(indice);
     }
 
+    /** busca el curso y el grupo de un par de prolog y arma el par del modelo */
     ParCursoGrupo resolver(ParLeido par, Path origen) throws ErrorCarga {
         CursoLeido curso = buscar(par);
         if (curso == null) {
@@ -71,6 +73,7 @@ final class CatalogoCursos {
         return null;
     }
 
+    // convierte día y horas en texto del catálogo a días y minutos del modelo
     private static List<BloqueHorario> bloques(GrupoLeido grupo) {
         List<BloqueHorario> bloques = new ArrayList<>();
         for (BloqueLeido bloque : grupo.bloques()) {

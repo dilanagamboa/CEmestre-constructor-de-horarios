@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-/** adapta los registros de prolog y el catálogo de c al modelo del dominio */
+/** patrón adapter: convierte los registros de prolog y el catálogo de c en combinaciones del modelo */
 public final class AdaptadorProlog implements FuenteCombinaciones {
 
     private final List<RegistroProlog> registros;
@@ -29,6 +29,7 @@ public final class AdaptadorProlog implements FuenteCombinaciones {
     public List<Combinacion> combinaciones() throws ErrorCarga {
         List<Combinacion> combinaciones = new ArrayList<>(registros.size());
         for (RegistroProlog registro : registros) {
+            // cada par de prolog solo trae carrera, código y grupo, el catálogo completa el resto
             List<ParCursoGrupo> pares = new ArrayList<>(registro.pares().size());
             for (ParLeido par : registro.pares()) {
                 pares.add(catalogo.resolver(par, origen));

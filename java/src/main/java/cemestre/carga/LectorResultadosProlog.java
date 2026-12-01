@@ -8,7 +8,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-/** lee la salida json lines de prolog línea por línea */
+/** lee la salida json lines de prolog, un objeto por línea */
 final class LectorResultadosProlog {
 
     List<RegistroProlog> leer(Path archivo) throws ErrorCarga {
@@ -18,6 +18,7 @@ final class LectorResultadosProlog {
             int linea = 0;
             while ((texto = entrada.readLine()) != null) {
                 linea++;
+                // las líneas en blanco se ignoran y cada error indica su número de línea
                 if (!texto.isBlank()) {
                     int numero = linea;
                     registros.add(registro(CamposJson.de(texto, m -> new ErrorCarga(archivo, numero, m))));

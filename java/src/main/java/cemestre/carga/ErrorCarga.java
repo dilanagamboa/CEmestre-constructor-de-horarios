@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 
-/** error controlado al cargar un archivo de entrada; indica archivo y línea */
+/** error controlado al cargar un archivo de entrada, indica archivo y línea */
 public final class ErrorCarga extends Exception {
 
     private static final long serialVersionUID = 1L;
@@ -23,6 +23,7 @@ public final class ErrorCarga extends Exception {
         this.linea = linea;
     }
 
+    // traduce los errores de entrada y salida a un mensaje claro para el usuario
     static ErrorCarga deLectura(Path archivo, IOException causa) {
         String mensaje = causa instanceof NoSuchFileException
                 ? "el archivo no existe"

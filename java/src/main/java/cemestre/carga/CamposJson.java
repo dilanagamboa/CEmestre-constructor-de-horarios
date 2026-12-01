@@ -40,7 +40,7 @@ final class CamposJson {
         return new CamposJson(raiz.getAsJsonObject(), "", error);
     }
 
-    // admite texto vacío; el modelo decide si lo acepta
+    // admite texto vacío, el modelo decide si lo acepta
     String texto(String campo) throws ErrorCarga {
         JsonPrimitive valor = primitivo(campo, "un texto");
         if (!valor.isString()) {
@@ -70,6 +70,7 @@ final class CamposJson {
         return valor.getAsBoolean();
     }
 
+    // lista de objetos anidados, cada uno conserva su ruta para los mensajes de error
     List<CamposJson> objetos(String campo) throws ErrorCarga {
         JsonElement valor = objeto.get(campo);
         if (valor == null || !valor.isJsonArray()) {

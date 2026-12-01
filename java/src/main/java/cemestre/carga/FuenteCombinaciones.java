@@ -3,7 +3,7 @@ package cemestre.carga;
 import cemestre.modelo.Combinacion;
 import java.util.List;
 
-/** contrato que consume la aplicación y que implementa el adaptador de prolog */
+/** interfaz objetivo del adapter: lo único que conoce quien pide las combinaciones */
 public interface FuenteCombinaciones {
 
     List<Combinacion> combinaciones() throws ErrorCarga;

@@ -10,7 +10,7 @@ record RegistroProlog(int id, List<ParLeido> pares, boolean cumple, String razon
         pares = List.copyOf(pares);
     }
 
-    /** par curso-grupo de prolog; la llave del cruce con el catálogo de c */
+    /** par curso-grupo de prolog, la llave del cruce con el catálogo de c */
     record ParLeido(String carrera, String codigo, int grupo) {
     }
 }
