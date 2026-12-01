@@ -39,6 +39,7 @@ public final class PanelDetalle extends JPanel {
         limpiar();
     }
 
+    /** escribe el resumen de la combinación y el motivo si fue rechazada */
     public void mostrar(Combinacion combinacion) {
         Metricas metricas = combinacion.metricas();
         titulo.setText("Combinación " + combinacion.id() + " · " + combinacion.estado());
@@ -59,6 +60,7 @@ public final class PanelDetalle extends JPanel {
         razon.setText(" ");
     }
 
+    // ejemplo: "computadores 4 · fisica 10"
     private static String creditosPorCarrera(Metricas metricas) {
         if (metricas.creditosPorCarrera().isEmpty()) {
             return "sin carreras";

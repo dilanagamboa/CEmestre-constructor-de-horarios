@@ -49,6 +49,7 @@ public final class PanelLeyenda extends JPanel {
         add(razon, BorderLayout.SOUTH);
     }
 
+    /** una fila por curso con su color, y la razón al pie si la combinación fue rechazada */
     public void mostrar(Combinacion combinacion) {
         contenido.removeAll();
         List<ParCursoGrupo> pares = combinacion.pares();
@@ -72,6 +73,7 @@ public final class PanelLeyenda extends JPanel {
         contenido.repaint();
     }
 
+    // cuadro de color del curso y su código, nombre y grupo
     private static JPanel fila(int indice, ParCursoGrupo par) {
         Curso curso = par.curso();
         JPanel fila = new JPanel(new BorderLayout(8, 0));

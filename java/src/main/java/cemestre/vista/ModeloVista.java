@@ -8,7 +8,8 @@ import java.util.Objects;
 
 /**
  * estado de presentación de la lista: conserva todas las combinaciones y
- * calcula una vista filtrada y ordenada sin modificar el modelo.
+ * calcula una vista filtrada y ordenada sin modificar el modelo. es el
+ * contexto del patrón strategy: guarda el criterio elegido en el selector
  */
 public final class ModeloVista {
 
@@ -46,6 +47,7 @@ public final class ModeloVista {
         return fabrica.disponibles();
     }
 
+    /** combinaciones que pasan el filtro, ordenadas con el criterio actual */
     public List<Combinacion> visibles() {
         return todas.stream()
                 .filter(filtro::incluye)
@@ -53,6 +55,7 @@ public final class ModeloVista {
                 .toList();
     }
 
+    // conteos para el encabezado de la ventana
     public int total() {
         return todas.size();
     }

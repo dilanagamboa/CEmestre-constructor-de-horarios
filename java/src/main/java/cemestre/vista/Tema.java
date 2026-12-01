@@ -4,7 +4,7 @@ import java.awt.Color;
 import java.awt.Font;
 import java.util.List;
 
-// colores y fuentes de la interfaz
+/** colores y fuentes de la interfaz, con la paleta del tec-digital */
 final class Tema {
 
     static final Color AZUL_TEC = new Color(0x00, 0x46, 0x7F);

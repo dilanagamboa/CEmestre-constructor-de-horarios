@@ -18,6 +18,7 @@ public enum FiltroCombinaciones {
         return etiqueta;
     }
 
+    // la decisión usa esValida(), así el filtro no depende de las subclases
     public boolean incluye(Combinacion combinacion) {
         return switch (this) {
             case TODAS -> true;
