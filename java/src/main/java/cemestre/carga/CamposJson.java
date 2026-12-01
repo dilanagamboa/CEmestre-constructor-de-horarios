@@ -32,7 +32,7 @@ final class CamposJson {
         try {
             raiz = JsonParser.parseString(texto);
         } catch (JsonParseException e) {
-            throw error.apply("json corrupto (" + e.getMessage() + ")");
+            throw error.apply("json corrupto: la línea no es un objeto JSON válido");
         }
         if (!raiz.isJsonObject()) {
             throw error.apply("se esperaba un objeto json");
