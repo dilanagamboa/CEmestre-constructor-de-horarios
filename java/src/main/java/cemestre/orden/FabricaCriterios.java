@@ -3,9 +3,10 @@ package cemestre.orden;
 import java.util.List;
 import java.util.Objects;
 
-/** fábrica de criterios: el selector pide por nombre y la interfaz no conoce las clases */
+/** patrón factory: entrega los criterios por nombre, así la interfaz no conoce sus clases */
 public final class FabricaCriterios {
 
+    // agregar un criterio es crear su clase y registrarla en esta lista
     private final List<CriterioOrden> criterios = List.of(
             new MenosDiasCriterio(),
             new MenosHuecosCriterio(),
