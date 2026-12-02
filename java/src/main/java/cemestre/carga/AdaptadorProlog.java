@@ -34,8 +34,15 @@ public final class AdaptadorProlog implements FuenteCombinaciones {
             for (ParLeido par : registro.pares()) {
                 pares.add(catalogo.resolver(par, origen));
             }
-            combinaciones.add(fabrica.crear(registro.id(), pares, registro.cumple(),
-                    registro.razon(), registro.razonDescripcion(), registro.creditosTotales()));
+            // un dato que el modelo rechaza (id no positivo, rechazo sin razón) se informa
+            // como error de carga y no como una excepción interna de java
+            try {
+                combinaciones.add(fabrica.crear(registro.id(), pares, registro.cumple(),
+                        registro.razon(), registro.razonDescripcion(), registro.creditosTotales()));
+            } catch (IllegalArgumentException e) {
+                throw new ErrorCarga(origen, 0, "la combinación " + registro.id()
+                        + " de prolog tiene datos inválidos: " + e.getMessage());
+            }
         }
         return List.copyOf(combinaciones);
     }
